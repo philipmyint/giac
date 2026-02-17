@@ -68,8 +68,8 @@ contains
          surface_co2_downscaling_method, &
          fdyndat_ehc, &
          read_scalars, write_scalars, write_co2, &
-         elm_ehc_agyield_scaling, elm_ehc_carbon_scaling, ehc_eam_co2_emissions, &
-         gcam_spinup, run_gcam 
+         elm_ehc_agyield_scaling, elm_ehc_carbon_scaling, elm_ehc_deg_days, &
+         ehc_eam_co2_emissions, gcam_spinup, run_gcam
 
     nlfilename_iac = "gcam_in"
 
@@ -164,6 +164,7 @@ contains
        write(iulog, '(A,L)') "write_co2 = ",write_co2
        write(iulog, '(A,L)') "elm_ehc_agyield_scaling = ", elm_ehc_agyield_scaling
        write(iulog, '(A,L)') "elm_ehc_carbon_scaling = ", elm_ehc_carbon_scaling
+       write(iulog, '(A,L)') "elm_ehc_deg_days = ", elm_ehc_deg_days
        write(iulog, '(A,L)') "ehc_eam_co2_emissions = ", ehc_eam_co2_emissions
        write(iulog, '(A,L)') "gcam_spinup = ",gcam_spinup
        write(iulog, '(A,L)') "run_gcam = ",run_gcam
@@ -226,6 +227,8 @@ contains
     allocate(lnd2iac_vars%npp(iac_ctl%nlon,iac_ctl%nlat,iac_ctl%npft))
     allocate(lnd2iac_vars%hr(iac_ctl%nlon,iac_ctl%nlat,iac_ctl%npft))
     allocate(lnd2iac_vars%pftwgt(iac_ctl%nlon,iac_ctl%nlat,iac_ctl%npft))
+    allocate(lnd2iac_vars%t_ref2m(iac_ctl%nlon,iac_ctl%nlat,iac_ctl%npft))
+    allocate(lnd2iac_vars%degree_days(iac_ctl%nlon,iac_ctl%nlat))
 
     allocate(iac2lnd_vars%pct_pft(iac_ctl%nlon,iac_ctl%nlat,iac_ctl%npft))
     allocate(iac2lnd_vars%pct_pft_prev(iac_ctl%nlon,iac_ctl%nlat,iac_ctl%npft))
