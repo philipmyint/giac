@@ -359,7 +359,7 @@ contains
 ! !LOCAL VARIABLES:
     integer :: ymd, tod, dt
     integer :: yr
-    integer :: i,j,p,wc,gs,cs,rs,ws,rr,ays,tr
+    integer :: i,j,p,wc,gs,cs,rs,ws,rr,ays,rdd,wdd
     real(r8) :: t_base_K          ! base temperature for DD in Kelvin (18C)
     real(r8) :: total_wgt         ! total PFT weight for a gridcell
     real(r8) :: weighted_temp     ! PFT-weighted average temperature
@@ -428,12 +428,13 @@ contains
      cs = 0
   end if
 
-  ! for temp transfer
+  ! for reading/writing degree days from/to diagnostic files
   if ( elm_ehc_deg_days ) then
-     tr = 1
+     wdd = 1
   else
-     tr = 0
+     wdd = 0
   end if
+  rdd = 0
 
   ! Compute degree days from 5-year average t_ref2m
   ! t_ref2m is in Kelvin, base temperature is 18C (291.15 K)
@@ -484,9 +485,10 @@ contains
   !  Call runcGCAM method of E3SM Interface 
   !  The yields and carbon density scalars are set within this function also
   call runcGCAM(ymd, gcamo, gcamoemis, trim(base_gcam_lu_wh_file), trim(base_gcam_co2_file), gs, &
-                iac_ctl%area, lnd2iac_vars%pftwgt, lnd2iac_vars%npp, lnd2iac_vars%hr, lnd2iac_vars%degree_days, lnd2iac_vars%forc_hdm, &
-                iac_ctl%nlon, iac_ctl%nlat, iac_ctl%npft, iac_ctl%landfrac, num_gcam_energy_regions, num_emiss_ctys, num_emiss_sectors, num_periods,&
-                elm2gcam_mapping_file_loc, iac_first_coupled_year, rs, ws, ays, cs, tr,&
+                iac_ctl%area, lnd2iac_vars%pftwgt, lnd2iac_vars%npp, lnd2iac_vars%hr, &
+                lnd2iac_vars%degree_days, lnd2iac_vars%forc_hdm, iac_ctl%landfrac, &
+                iac_ctl%nlon, iac_ctl%nlat, iac_ctl%npft, num_gcam_energy_regions, num_emiss_ctys, num_emiss_sectors, num_periods, &
+                elm2gcam_mapping_file_loc, iac_first_coupled_year, rs, ws, rdd, wdd, ays, cs,&
                 base_npp_file_loc, base_hr_file_loc, base_pft_file_loc, rr)
 
   ! If co2 emissions need to be passed from GCAM to EAM, then call downscale CO2                                 
